@@ -1,0 +1,23 @@
+{
+  "name": "str-guest-messaging-mcp",
+  "version": "1.0.0",
+  "description": "Offline Short-Term Rental (Airbnb/VRBO/Hostaway/Guesty) guest messaging triage, auto-reply drafter & listing/review auditor MCP server.",
+  "main": "bin/server.js",
+  "bin": {
+    "str-guest-messaging-mcp": "bin/server.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "short-term-rental",
+    "airbnb",
+    "vrbo",
+    "hostaway",
+    "guesty",
+    "guest-messaging",
+    "hospitality"
+  ]
+}

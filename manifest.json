@@ -1,0 +1,41 @@
+{
+  "dxt_version": "0.1",
+  "name": "str-guest-messaging-mcp",
+  "display_name": "StayOps \u2014 Short-Term Rental Guest Messaging MCP",
+  "version": "1.0.0",
+  "description": "Offline Airbnb/VRBO/Hostaway guest message triage, property-aware reply drafter, and listing/review conversion auditor.",
+  "author": {
+    "name": "StayOps",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/N106"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/str-guest-messaging-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/server.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "triage_guest_message",
+      "description": "Classify STR guest message urgency (P0/P1/P2), intent, SLA minutes, auto-send safety, and maintenance/cleaning dispatch task."
+    },
+    {
+      "name": "draft_guest_reply",
+      "description": "Draft a property-aware guest reply using check-in code, Wi-Fi, parking, house rules, and tone guidelines."
+    },
+    {
+      "name": "audit_listing_and_reviews",
+      "description": "Audit Airbnb/VRBO listing title & description for booking conversion gaps and draft review responses."
+    }
+  ]
+}
