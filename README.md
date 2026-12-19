@@ -1,5 +1,8 @@
 # StayOps — Short-Term Rental Guest Messaging MCP Server (`str-guest-messaging-mcp`)
 
+> **Free 5-Second Online Airbnb & VRBO Guest Messaging Triage & Check-In Checklist (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/?utm_source=gh-readme) | Lightweight **Hospitable / Hostaway alternative** for short-term rental hosts: [Start Free Trial ->](https://4eok.185.8.106.224.sslip.io/h/N106?utm_source=gh-readme)
+
+
 [![Trust Score](https://glama.ai/mcp/servers/@qordjr2037-ctrl/str-guest-messaging-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/str-guest-messaging-mcp)
 
 Zero-dependency offline MCP server for **Airbnb, VRBO, Hostaway, and Guesty** short-term rental property managers.
