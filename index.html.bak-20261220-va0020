@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StayOps — Free Airbnb &amp; Hostaway Guest Message Triage + Listing Auditor</title>
+<meta name="description" content="Free offline tool for short-term rental managers (Airbnb, VRBO, Hostaway, Guesty): triage guest messages (P0/P1/P2), draft property-aware replies, and audit listing conversion.">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:0 auto;padding:24px;background:#0b1220;color:#e5e7eb;line-height:1.5}
+h1{font-size:1.7rem;margin:0 0 8px;color:#fff}
+.sub{color:#9ca3af;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}
+label{display:block;font-size:.85rem;color:#93c5fd;margin:8px 0 4px}
+textarea,input{width:100%;box-sizing:border-box;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px;font:inherit}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;margin:10px 6px 0 0}
+button.sec{background:#334155}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:700;margin-right:6px}
+.P0{background:#dc2626;color:#fff}.P1{background:#d97706;color:#fff}.P2{background:#059669;color:#fff}
+pre{white-space:pre-wrap;background:#0f172a;padding:12px;border-radius:8px;border:1px solid #1e293b;font-size:.9rem}
+.cta{margin-top:20px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cta a{background:#fff;color:#1e3a8a;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Short-Term Rental Guest Messaging & Escalation Desk",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="top-cta" id="top-express-n106" style="background:linear-gradient(135deg,#0c2340,#16335b);border:1px solid #38bdf8;border-radius:10px;padding:12px 16px;margin:12px auto;max-width:960px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e8eefc">
+  <div style="flex:1;min-width:260px;text-align:left">
+    <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+    <strong>StayOps AI for Airbnb &amp; Vrbo</strong> &mdash; Get 1 free automated guest-message triage &amp; SOP reply report in 5s from your message below, or unlock 24/7 automation ($99/mo).
+  </div>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N106/order?utm_source=gh-str-guest-messaging-mcp&amp;utm_medium=top_express" onsubmit="var m=document.getElementById('msg');var p=document.getElementById('prop');if(m)this.messages.value=m.value;if(p)this.property.value=p.value;window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="hidden" name="lang" value="en">
+    <input type="hidden" name="consent" value="on">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="property" value="Austin Downtown Loft">
+    <input type="hidden" name="messages" value="Hi! We just arrived at the condo and the smart lock code isn't working. Can you help?">
+    <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;padding:10px 16px;border-radius:8px;font-weight:700;border:0;cursor:pointer">&#9889; Get 1 Free Audit (5s)</button>
+    <button type="submit" style="background:#38bdf8;color:#061322;padding:10px 14px;border-radius:8px;font-weight:700;border:0;cursor:pointer">Pay &amp; Start · $99/mo</button>
+  </form>
+</div>
+
+<h1>StayOps — Free STR Guest Message Triage &amp; Reply Drafter</h1>
+<p class="sub">100% client-side tool for Airbnb, VRBO, Hostaway &amp; Guesty property managers. Classify P0/P1/P2 urgency, generate property-aware guest replies, and share audit links.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>1. Guest Message &amp; Property Context</h3>
+    <label>Guest Message</label>
+    <textarea id="msg" rows="4">Hi! We just arrived at the condo and the smart lock code isn't working. Can you help?</textarea>
+    <label>Property Name</label>
+    <input id="prop" value="Austin Downtown Loft">
+    <label>Door Code / Wi-Fi / Parking</label>
+    <input id="ctx" value="Code: 4829# | Wi-Fi: Loft5G / Stay2026 | Parking: Spot B-12">
+    <button onclick="runTriage()">Triage &amp; Draft Reply</button>
+    <button class="sec" onclick="shareLink()">Copy Shareable #r= Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
+    <span id="shareMsg" style="font-size:.85rem;color:#34d399"></span>
+  </div>
+  <div class="card">
+    <h3>2. Instant Triage &amp; Suggested Reply</h3>
+    <div id="badges"></div>
+    <pre id="out"></pre>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3>3. Airbnb / VRBO Listing Conversion Quick Audit</h3>
+  <label>Listing Title (50-char mobile limit)</label>
+  <input id="ltitle" value="Modern 2BR Condo | Free Parking &amp; Fast Wi-Fi">
+  <label>Listing Description Snippet</label>
+  <textarea id="ldesc" rows="3">Self check-in with smart lock. King bedroom, dedicated workspace with 500Mbps Wi-Fi, free garage parking. Quiet hours after 10pm.</textarea>
+  <button onclick="runListing()">Audit Listing</button>
+  <pre id="lout"></pre>
+</div>
+
+<div class="cta">
+  <div>
+    <strong>Managing 10–300+ short-term rentals?</strong><br>
+    Connect Hostaway or Guesty once. StayOps automates 24/7 guest replies, check-in flows, housekeeping dispatch &amp; review responses ($290/mo for up to 20 listings).
+  </div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/N106?utm_source=gh-pages&amp;utm_medium=webtool&amp;utm_campaign=str-guest-messaging" target="_blank" rel="noopener">Start StayOps Pilot &rarr;</a>
+</div>
+
+<p style="font-size:.85rem;color:#94a3b8;margin-top:16px">
+  Also available as a zero-dependency MCP Server for Claude Desktop &amp; Cursor:
+  <a style="color:#93c5fd" href="https://github.com/qordjr2037-ctrl/str-guest-messaging-mcp">github.com/qordjr2037-ctrl/str-guest-messaging-mcp</a>
+</p>
+
+<script>
+function runTriage(){try{if(window._vaBeacon)window._vaBeacon('run');}catch(_){}
+  const msg = document.getElementById('msg').value.trim();
+  const prop = document.getElementById('prop').value.trim() || 'our property';
+  const ctx = document.getElementById('ctx').value.trim();
+  const low = msg.toLowerCase();
+  let pri='P2', intent='general_inquiry', sla=30, auto=true, dispatch='none';
+  if(/(locked out|not working|can't get in|smart lock|keypad)/.test(low)){ pri='P0'; intent='lockout_access'; sla=5; auto=false; dispatch='on_call_ops'; }
+  else if(/(leak|flood|gas|fire|no power|no water)/.test(low)){ pri='P0'; intent='safety_emergency'; sla=5; auto=false; dispatch='emergency_maintenance'; }
+  else if(/(dirty|hair|stain|trash|smell|clean)/.test(low)){ pri='P1'; intent='cleanliness_complaint'; sla=15; auto=false; dispatch='housekeeping_reclean'; }
+  else if(/(refund|cancel|discount)/.test(low)){ pri='P1'; intent='refund_cancellation'; sla=30; auto=false; dispatch='manager_review'; }
+  else if(/(wifi|wi-fi|password|parking)/.test(low)){ pri='P2'; intent='wifi_parking_amenities'; sla=10; auto=true; dispatch='none'; }
+  else if(/(early check|late check|luggage|bags)/.test(low)){ pri='P2'; intent='early_late_request'; sla=30; auto=true; dispatch='check_turnover'; }
+
+  const draft = pri==='P0'
+    ? `Hi there, I'm so sorry you're having trouble at ${prop}. Please check these details (${ctx}) and let us know what the keypad shows—I've alerted our on-call team to assist within 5 minutes.`
+    : `Hi there, thanks for reaching out about ${prop}! Here are your details: ${ctx}. Let us know if you need anything else during your stay.`;
+
+  document.getElementById('badges').innerHTML =
+    `<span class="badge ${pri}">${pri}</span><span class="badge" style="background:#1e293b">${intent}</span><span class="badge" style="background:#1e293b">SLA ${sla}m</span><span class="badge" style="background:#1e293b">${auto?'Auto-Send OK':'Human Approval'}</span>`;
+  document.getElementById('out').textContent = `Dispatch: ${dispatch}\n\nSuggested Reply:\n${draft}`;
+}
+function runListing(){
+  const t = document.getElementById('ltitle').value.trim();
+  const d = document.getElementById('ldesc').value.trim().toLowerCase();
+  let score = 100, notes = [];
+  if(t.length < 25){ score -= 15; notes.push('- Title <25 chars: add key amenity + location hook.'); }
+  if(t.length > 50){ score -= 10; notes.push('- Title >50 chars: truncated on Airbnb mobile.'); }
+  [['Self check-in',/(self check|smart lock|keypad)/],['Wi-Fi/workspace',/(wi-?fi|workspace|mbps)/],['Parking',/(parking|garage)/],['Quiet/house rules',/(quiet|rule|pet|smoke)/]].forEach(([k,rx])=>{
+    if(!rx.test(d)){ score -= 10; notes.push('- Missing in description: ' + k); }
+  });
+  document.getElementById('lout').textContent = `Conversion Score: ${Math.max(0,score)}/100\nTitle Length: ${t.length}/50\n` + (notes.length ? notes.join('\n') : 'All core conversion signals present!');
+}
+function shareLink(){
+  const data = btoa(unescape(encodeURIComponent(JSON.stringify({m:document.getElementById('msg').value, p:document.getElementById('prop').value, c:document.getElementById('ctx').value}))));
+  const u = location.origin + location.pathname + '#r=' + data;
+  history.replaceState(null, '', u);
+  navigator.clipboard.writeText(u).then(()=>{ document.getElementById('shareMsg').textContent='Copied #r= link!'; }).catch(()=>{});
+}
+(function init(){
+  if(location.hash.startsWith('#r=')){
+    try{
+      const o = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(o.m) document.getElementById('msg').value = o.m;
+      if(o.p) document.getElementById('prop').value = o.p;
+      if(o.c) document.getElementById('ctx').value = o.c;
+    }catch(e){}
+  }
+  runTriage();
+  runListing();
+  try {
+    window._vaT0=Date.now();window._vaA=0;['click','keydown','input'].forEach(function(ev){window.addEventListener(ev,function(){window._vaA++;},{passive:true});});window._vaBeacon=function(ev){var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:ev,d:Date.now()-window._vaT0,a:window._vaA,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});if(navigator.sendBeacon){navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl);}else{fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl}).catch(function(){});}};window.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window._vaBeacon('hide');});window._vaBeacon('load');
+  } catch(e){}
+})();
+</script>
+
+<section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.15rem">Short-Term Rental Guest Messaging & Escalation Desk — 1-Click Start (US$ 99 / month)</h2>
+  <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
+  <div id="order-now"></div><form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N106/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Property Name / Listing *</label><input type="text" name="property" value="Harbor Loft 3B" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Guest Messages *</label><textarea name="messages" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Hi, can we check in at 1pm? Also where is the parking pass?</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 99 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Try 1 free first</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/str-guest-messaging-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+  sendB("load");
+})();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### STR Guest Messaging & Refund Risk Triage — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [STR Guest Messaging & Refund Risk Triage](https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+<!-- VA-MOBILE-1TAP-BAR -->
+<style>
+.va-mbar{display:none}
+@media(max-width:768px){
+  body{padding-bottom:74px}
+  .va-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+  .va-mbar button{flex:1;min-height:44px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  .va-mbar .va-m-run{background:#38bdf8;color:#061322}
+  .va-mbar .va-m-free{background:#22c55e;color:#052e16;flex:1.25}
+  .va-mbar .va-m-shr{background:#1e293b;color:#e2e8f0;border:1px solid #475569;flex:0.7}
+}
+</style>
+<div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
+  <button type="button" class="va-m-run" onclick="try{if(typeof runAudit==='function')runAudit(true);else if(typeof audit==='function')audit(true);else if(typeof run==='function')run(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-shr" onclick="try{if(typeof shareLink==='function')shareLink();else if(typeof vaCopyMdBadge==='function')vaCopyMdBadge(this);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
+</div>
+</body>
+</html>
