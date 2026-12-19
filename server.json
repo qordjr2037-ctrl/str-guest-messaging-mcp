@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/str-guest-messaging-mcp",
   "title": "StayOps \u2014 Short-Term Rental Guest Messaging MCP",
-  "description": "Offline Airbnb/VRBO/Hostaway guest message triage (P0/P1/P2), property-aware reply drafter & listing/review conversion auditor.",
+  "description": "Offline Airbnb/VRBO/Hostaway guest message triage, reply drafter & listing/review auditor.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/str-guest-messaging-mcp",
     "source": "github"
