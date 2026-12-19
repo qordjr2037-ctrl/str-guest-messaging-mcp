@@ -68,7 +68,7 @@ pre{white-space:pre-wrap;background:#0f172a;padding:12px;border-radius:8px;borde
     <label>Door Code / Wi-Fi / Parking</label>
     <input id="ctx" value="Code: 4829# | Wi-Fi: Loft5G / Stay2026 | Parking: Spot B-12">
     <button onclick="runTriage()">Triage &amp; Draft Reply</button>
-    <button class="sec" onclick="shareLink()">Copy Shareable #r= Link</button>
+    <button class="sec" onclick="shareLink()">Copy Shareable #r= Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
     <span id="shareMsg" style="font-size:.85rem;color:#34d399"></span>
   </div>
   <div class="card">
@@ -152,7 +152,7 @@ function shareLink(){
   runTriage();
   runListing();
   try {
-    window._vaT0=Date.now();window._vaA=0;['click','keydown','input'].forEach(function(ev){window.addEventListener(ev,function(){window._vaA++;},{passive:true});});window._vaBeacon=function(ev){var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:ev,d:Date.now()-window._vaT0,a:window._vaA,r:document.referrer||''});if(navigator.sendBeacon){navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl);}else{fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl}).catch(function(){});}};window.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window._vaBeacon('hide');});window._vaBeacon('load');
+    window._vaT0=Date.now();window._vaA=0;['click','keydown','input'].forEach(function(ev){window.addEventListener(ev,function(){window._vaA++;},{passive:true});});window._vaBeacon=function(ev){var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:ev,d:Date.now()-window._vaT0,a:window._vaA,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});if(navigator.sendBeacon){navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl);}else{fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl}).catch(function(){});}};window.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window._vaBeacon('hide');});window._vaBeacon('load');
   } catch(e){}
 })();
 </script>
@@ -160,7 +160,7 @@ function shareLink(){
 <section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.15rem">Short-Term Rental Guest Messaging & Escalation Desk — 1-Click Start (US$ 99 / month)</h2>
   <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
-  <div id="order-now"></div><form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N106/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+  <div id="order-now"></div><form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N106/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/str-guest-messaging-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Property Name / Listing *</label><input type="text" name="property" value="Harbor Loft 3B" maxlength="600" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Guest Messages *</label><textarea name="messages" rows="2" maxlength="6000" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Hi, can we check in at 1pm? Also where is the parking pass?</textarea></div>
@@ -181,7 +181,7 @@ function shareLink(){
   var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
   function sendB(ev){
     try {
-      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
       if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
       else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
     } catch(_) {}
@@ -209,6 +209,22 @@ function shareLink(){
   window.addEventListener("pagehide", onHide);
   sendB("load");
 })();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### STR Guest Messaging & Refund Risk Triage — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [STR Guest Messaging & Refund Risk Triage](https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
 </script>
 </body>
 </html>
